@@ -1,0 +1,1 @@
+[clerk] No valid CLERK_SECRET_KEY or CLERK_TESTING_TOKEN. Headless sign-in may stall on "Loading...".

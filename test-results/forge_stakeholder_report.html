@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Forge Feature Test Report — Stakeholder Summary</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+  :root {
+    --bg: #FFFFFF;
+    --surface: #FFFFFF;
+    --surface2: #FAFAFA;
+    --surface-green: #F0FAF6;
+    --border: #E5E7EB;
+    --border-light: #F3F3F3;
+    --pass: #53BF9C;
+    --pass-dark: #3DA882;
+    --fail: #DC2626;
+    --skip: #6A7282;
+    --accent: #53BF9C;
+    --primary-light: #5DCCA7;
+    --primary-tint: rgba(83, 191, 156, 0.12);
+    --text: #101828;
+    --text-secondary: #364153;
+    --muted: #6A7282;
+    --muted-light: #99A1AF;
+    --radius: 24px;
+    --shadow: 0px 8px 10px -6px rgba(0, 0, 0, 0.1), 0px 20px 25px -5px rgba(0, 0, 0, 0.1);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Inter', 'Futura', 'Century Gothic', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    padding: 0 0 60px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  .hero {
+    background: linear-gradient(180deg, rgba(83, 191, 156, 0.12) 0%, #FFFFFF 72%);
+    border-bottom: 1px solid var(--border);
+    padding: 40px 48px 36px;
+  }
+  .hero-inner, .summary-wrap, .content { max-width: 1100px; margin: 0 auto; }
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--pass-dark);
+    margin-bottom: 10px;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+  .hero-title {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.02em;
+  }
+  .hero-sub { color: var(--muted); font-size: 14px; margin-top: 8px; }
+  .summary-wrap { padding: 0 48px; margin-top: -28px; }
+  .summary-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px 24px;
+    box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+  }
+  .stat-label {
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+  }
+  .stat-value { font-size: 34px; font-weight: 700; margin-top: 6px; color: var(--text); }
+  .content { padding: 32px 48px 0; }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 20px;
+    overflow: hidden;
+    box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+  }
+  .card-pad { padding: 24px; }
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 22px 24px;
+    background: var(--surface-green);
+    border-bottom: 1px solid var(--border-light);
+  }
+  .card-title { color: var(--text); font-weight: 600; }
+  .badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 9999px;
+    white-space: nowrap;
+    letter-spacing: 0.02em;
+  }
+  .badge-pass { background: rgba(83, 191, 156, 0.2); color: var(--pass-dark); }
+  .badge-fail { background: rgba(220, 38, 38, 0.08); color: var(--fail); }
+  .badge-skip { background: var(--surface2); color: var(--skip); }
+  .badge-scope-in { background: rgba(83, 191, 156, 0.2); color: var(--pass-dark); }
+  .badge-scope-out { background: var(--surface2); color: var(--text-secondary); border: 1px solid var(--border); }
+  .scope-overview {
+    border: 1px solid var(--border);
+    background: linear-gradient(180deg, var(--surface-green) 0%, var(--surface) 100%);
+  }
+  .scope-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-top: 20px;
+  }
+  .scope-column h3 {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: var(--text);
+  }
+  .scope-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .scope-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border-light);
+    font-size: 13px;
+    color: var(--text-secondary);
+  }
+  .scope-list li:last-child { border-bottom: none; }
+  .scope-callout {
+    margin-top: 16px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  .scope-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    margin-top: 12px;
+  }
+  .scope-table th,
+  .scope-table td {
+    text-align: left;
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border-light);
+    vertical-align: top;
+  }
+  .scope-table th {
+    color: var(--muted);
+    font-weight: 600;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .section-title {
+    font-size: 11px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 28px 0 16px;
+    letter-spacing: 0.08em;
+    font-weight: 600;
+  }
+  .meta-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 16px; }
+  .meta-item {
+    background: var(--surface-alt);
+    border: 1px solid var(--border-light);
+    border-radius: 12px;
+    padding: 12px 14px;
+  }
+  .meta-label { font-size: 11px; color: var(--muted); text-transform: uppercase; font-weight: 600; }
+  .meta-value { font-size: 14px; margin-top: 4px; color: var(--text); font-weight: 500; }
+  .step-list { list-style: none; margin: 12px 0 0; }
+  .step-list li {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border-light);
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    font-size: 14px;
+    color: var(--text-secondary);
+  }
+  .step-list li:last-child { border-bottom: none; }
+  .step-num { color: var(--pass-dark); font-weight: 700; min-width: 24px; }
+  .download-list a { color: var(--pass-dark); text-decoration: none; font-weight: 500; }
+  .download-list a:hover { color: var(--accent); text-decoration: underline; }
+  .go-box {
+    margin-top: 16px;
+    padding: 18px 20px;
+    background: var(--surface-green);
+    border: 1px solid rgba(83, 191, 156, 0.2);
+    border-radius: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .go-pill {
+    font-size: 22px;
+    font-weight: 800;
+    padding: 10px 24px;
+    border-radius: 9999px;
+    letter-spacing: 0.04em;
+  }
+  .go-pill-go {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+  }
+  .go-pill-nogo {
+    background: #fff;
+    border: 2px solid var(--fail);
+  }
+  .tech-step {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border-light);
+    display: grid;
+    grid-template-columns: 90px 1fr auto;
+    gap: 12px;
+    align-items: start;
+    font-size: 13px;
+    color: var(--text-secondary);
+  }
+  .tech-step:last-child { border-bottom: none; }
+  .error-box {
+    margin-top: 8px;
+    padding: 10px 12px;
+    background: rgba(220, 38, 38, 0.08);
+    border-left: 3px solid var(--fail);
+    border-radius: 8px;
+    font-size: 12px;
+    color: #991B1B;
+    white-space: pre-wrap;
+  }
+  details summary {
+    cursor: pointer;
+    color: var(--pass-dark);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 12px 24px;
+    background: var(--surface-alt);
+    border-top: 1px solid var(--border-light);
+  }
+  details summary:hover { color: var(--accent); }
+  details[open] summary { border-bottom: 1px solid var(--border-light); }
+  .download-toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: #FFFFFF;
+    border-bottom: 1px solid var(--border);
+    padding: 12px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    box-shadow: 0 2px 8px rgba(16, 24, 40, 0.06);
+  }
+  .download-toolbar-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-secondary);
+  }
+  .download-toolbar-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .btn-download {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 18px;
+    border-radius: 9999px;
+    font-size: 13px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    text-decoration: none;
+    border: none;
+    background: #53BF9C;
+    color: #fff;
+    transition: background 0.15s, box-shadow 0.15s;
+  }
+  .btn-download:hover {
+    background: #3DA882;
+    box-shadow: 0px 8px 10px -6px rgba(0, 0, 0, 0.1), 0px 20px 25px -5px rgba(0, 0, 0, 0.1);
+  }
+  .btn-download-secondary {
+    background: #fff;
+    color: #3DA882;
+    border: 1px solid rgba(83, 191, 156, 0.2);
+  }
+  .btn-download-secondary:hover {
+    background: #F0FAF6;
+    color: #3DA882;
+  }
+  @media (max-width: 800px) {
+    .scope-columns { grid-template-columns: 1fr; }
+    .summary-grid, .meta-grid { grid-template-columns: 1fr; }
+    .hero, .summary-wrap, .content { padding-left: 20px; padding-right: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="download-toolbar">
+  <span class="download-toolbar-label">Share with your team</span>
+  <div class="download-toolbar-actions">
+    <button type="button" class="btn-download" onclick="downloadThisReport()">Download Stakeholder Report (HTML)</button>
+    <a class="btn-download btn-download-secondary" href="forge_stakeholder_report.pdf" download>Download Stakeholder Report (PDF)</a>
+  </div>
+</div>
+<script>
+  function downloadThisReport() {
+    const blob = new Blob([document.documentElement.outerHTML], { type: 'text/html;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'forge_stakeholder_report.html';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  }
+</script>
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Forge QA</div>
+    <div class="hero-title">Feature Test Report</div>
+    <div class="hero-sub">Stakeholder summary · Generated 24 June 2026 at 13:21</div>
+  </div>
+</div>
+<div class="summary-wrap">
+  <div class="summary-grid">
+    <div class="stat-card"><div class="stat-label">In Scope (Automated)</div><div class="stat-value" style="color:var(--accent);">5</div></div>
+    <div class="stat-card"><div class="stat-label">Out of Scope (Manual)</div><div class="stat-value" style="color:var(--muted);">6</div></div>
+    <div class="stat-card"><div class="stat-label">Scenarios Passed</div><div class="stat-value" style="color:var(--pass);">10</div></div>
+    <div class="stat-card"><div class="stat-label">Pass Rate (Automated)</div><div class="stat-value" style="color:#53BF9C;">100%</div></div>
+  </div>
+</div>
+<div class="content">
+  <div class="card card-pad">
+    <h2 class="card-title" style="font-size:18px; margin-bottom:12px;">Release Recommendation</h2>
+    <p>The application is ready for release. All tested features passed.</p>
+    <div class="go-box">
+      <span>Threshold: 70% pass rate</span>
+      <span class="go-pill go-pill-go">GO</span>
+    </div>
+    <div class="meta-grid" style="margin-top:20px;">
+      <div class="meta-item"><div class="meta-label">Application</div><div class="meta-value">Forge v2</div></div>
+      <div class="meta-item"><div class="meta-label">URL tested</div><div class="meta-value">https://v2--forge-app.netlify.app/v2</div></div>
+      <div class="meta-item"><div class="meta-label">Browser / device</div><div class="meta-value">Desktop Chrome — 1920 × 1080</div></div>
+      <div class="meta-item"><div class="meta-label">Authentication</div><div class="meta-value">Clerk</div></div>
+    </div>
+    <p style="font-size:13px; color:var(--muted); margin-top:12px;">
+      10 scenarios executed (5 Playwright E2E + 5 Cucumber BDD). Overall pass rate uses the same combined total on both reports.
+    </p>
+    <div class="download-list" style="margin-top:20px;">
+      <p><strong>Shareable downloads:</strong></p>
+      <ul style="margin:8px 0 0 20px; color:var(--muted);">
+        <li><a href="forge_stakeholder_report.pdf" download>Stakeholder report (PDF)</a></li>
+        <li><a href="forge_qa_technical_report.html">Technical QA report (step-by-step)</a></li>
+        <li><a href="forge_qa_technical_report.pdf" download>Technical report (PDF)</a></li>
+      </ul>
+    </div>
+  </div>
+
+  
+  <div class="card card-pad scope-overview">
+    <h2 class="card-title" style="font-size:18px; margin-bottom:8px;">Test Automation Scope</h2>
+    <p style="font-size:13px; color:var(--muted);">In-scope features are covered by automated end-to-end (Playwright) and behaviour-driven (Cucumber) tests. Results for these features are included in the pass rate below.</p>
+    <p style="font-size:13px; color:var(--muted); margin-top:8px;">Out-of-scope features are tested manually by QA. They are not part of the automated Playwright or Cucumber test suite and are excluded from the automated pass rate in this report.</p>
+    <div class="scope-columns">
+      <div class="scope-column">
+        <h3>In scope (automated) (5)</h3>
+        <ul class="scope-list">
+      <li>
+        <span class="badge badge-scope-in">Automated</span>
+        <span>User Sign-In</span>
+      </li>
+      <li>
+        <span class="badge badge-scope-in">Automated</span>
+        <span>Agency Registration</span>
+      </li>
+      <li>
+        <span class="badge badge-scope-in">Automated</span>
+        <span>Organization Management</span>
+      </li>
+      <li>
+        <span class="badge badge-scope-in">Automated</span>
+        <span>Team Collaboration</span>
+      </li>
+      <li>
+        <span class="badge badge-scope-in">Automated</span>
+        <span>Project &amp; Campaign Creation</span>
+      </li></ul>
+      </div>
+      <div class="scope-column">
+        <h3>Out of scope (manual) (6)</h3>
+        <ul class="scope-list">
+      <li>
+        <span class="badge badge-scope-out">Manual</span>
+        <span>Knowledge Bank</span>
+      </li>
+      <li>
+        <span class="badge badge-scope-out">Manual</span>
+        <span>Brief Editing</span>
+      </li>
+      <li>
+        <span class="badge badge-scope-out">Manual</span>
+        <span>Campaign Updates</span>
+      </li>
+      <li>
+        <span class="badge badge-scope-out">Manual</span>
+        <span>Team Collaboration on Brief</span>
+      </li>
+      <li>
+        <span class="badge badge-scope-out">Manual</span>
+        <span>Team Member Updates &amp; Removal</span>
+      </li>
+      <li>
+        <span class="badge badge-scope-out">Manual</span>
+        <span>Subscription Payments</span>
+      </li></ul>
+      </div>
+    </div>
+    <div class="scope-callout">
+      <strong>Note:</strong> The pass rate and GO/NO-GO decision in this report apply only to <strong>in-scope (automated)</strong> features. Out-of-scope features require separate manual QA sign-off.
+    </div>
+  </div>
+
+  <div class="section-title">In scope (automated) — test results (5)</div>
+  
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h3 class="card-title" style="font-size:18px;">User Sign-In</h3>
+        <p style="color:var(--muted); font-size:13px; margin-top:6px;">Confirms that registered users can log in with email and password and land on their workspace dashboard.</p>
+      </div>
+      <span class="badge badge-pass">PASSED</span>
+    </div>
+    <div class="card-pad">
+      <div style="margin-bottom:12px;"><span class="badge badge-scope-in">In scope · Automated</span></div>
+      <p style="font-size:13px;"><strong>Why this matters:</strong> Login is the gateway to every other feature. A failure here blocks all authenticated workflows.</p>
+      <p style="font-size:13px; margin-top:8px; color:var(--muted);"><em>As a Forge user, I want to sign in securely so that I can access my workspace.</em></p>
+      <div class="meta-grid">
+        <div class="meta-item"><div class="meta-label">Scenarios tested</div><div class="meta-value">2</div></div>
+        <div class="meta-item"><div class="meta-label">Passed / Failed</div><div class="meta-value">2 / 0</div></div>
+        <div class="meta-item"><div class="meta-label">Device</div><div class="meta-value">Desktop Chrome (1920 × 1080)</div></div>
+        <div class="meta-item"><div class="meta-label">Environment</div><div class="meta-value">https://v2--forge-app.netlify.app/v2</div></div>
+      </div>
+      
+      <div style="margin-top:16px; padding-top:16px; border-top:1px solid var(--border);">
+        <div style="display:flex; justify-content:space-between; gap:12px; align-items:flex-start;">
+          <div>
+            <p class="card-title" style="font-size:15px;">Successful login with valid credentials</p>
+            <p style="font-size:12px; color:var(--muted); margin-top:4px;">
+              Behaviour-driven (BDD) scenario
+              · Desktop Chrome · 17.9s
+            </p>
+          </div>
+          <span class="badge badge-pass">PASSED</span>
+        </div>
+        <p style="font-size:12px; color:var(--muted); margin-top:12px; text-transform:uppercase; letter-spacing:0.04em;">Steps verified</p>
+        <ol class="step-list"><li><span class="step-num">1.</span><span>Given I am on the Forge sign-in page</span></li><li><span class="step-num">2.</span><span>When I sign in with valid credentials</span></li><li><span class="step-num">3.</span><span>Then I should see the Forge dashboard</span></li></ol>
+        
+      </div>
+      <div style="margin-top:16px; padding-top:16px; border-top:1px solid var(--border);">
+        <div style="display:flex; justify-content:space-between; gap:12px; align-items:flex-start;">
+          <div>
+            <p class="card-title" style="font-size:15px;">Should successfully log in with valid credentials</p>
+            <p style="font-size:12px; color:var(--muted); margin-top:4px;">
+              Automated end-to-end test
+              · login · 16.9s
+            </p>
+          </div>
+          <span class="badge badge-pass">PASSED</span>
+        </div>
+        <p style="font-size:12px; color:var(--muted); margin-top:12px; text-transform:uppercase; letter-spacing:0.04em;">Steps verified</p>
+        <ol class="step-list"><li><span class="step-num">1.</span><span>Navigate to &quot;/v2/sign-in&quot;</span></li><li><span class="step-num">2.</span><span>Wait for function</span></li><li><span class="step-num">3.</span><span>Wait for function</span></li><li><span class="step-num">4.</span><span>Fill &quot;tejikod654@chaublog.com&quot; getByRole('textbox', { name: /email/i }).or(locator('input[name=&quot;identifier&quot;]')).first()</span></li><li><span class="step-num">5.</span><span>Fill &quot;jisagoc623TS!&quot; getByRole('textbox', { name: 'Password' })</span></li><li><span class="step-num">6.</span><span>Expect &quot;toBeEnabled&quot; getByRole('button', { name: 'Login' })</span></li><li><span class="step-num">7.</span><span>Wait for event &quot;response&quot;</span></li><li><span class="step-num">8.</span><span>Click getByRole('button', { name: 'Login' })</span></li><li><span class="step-num">9.</span><span>Expect &quot;toBeLessThan&quot;</span></li><li><span class="step-num">10.</span><span>Wait for navigation</span></li><li><span class="step-num">11.</span><span>Wait for selector getByText(/redirecting you to your workspace/i)</span></li></ol>
+        
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h3 class="card-title" style="font-size:18px;">Agency Registration</h3>
+        <p style="color:var(--muted); font-size:13px; margin-top:6px;">Verifies that a new agency user can complete the sign-up flow and reach the email verification step.</p>
+      </div>
+      <span class="badge badge-pass">PASSED</span>
+    </div>
+    <div class="card-pad">
+      <div style="margin-bottom:12px;"><span class="badge badge-scope-in">In scope · Automated</span></div>
+      <p style="font-size:13px;"><strong>Why this matters:</strong> New customer acquisition depends on a smooth registration flow without errors or drop-offs.</p>
+      <p style="font-size:13px; margin-top:8px; color:var(--muted);"><em>As a new agency user, I want to register on Forge so that I can start creating campaign briefs.</em></p>
+      <div class="meta-grid">
+        <div class="meta-item"><div class="meta-label">Scenarios tested</div><div class="meta-value">2</div></div>
+        <div class="meta-item"><div class="meta-label">Passed / Failed</div><div class="meta-value">2 / 0</div></div>
+        <div class="meta-item"><div class="meta-label">Device</div><div class="meta-value">Desktop Chrome (1920 × 1080)</div></div>
+        <div class="meta-item"><div class="meta-label">Environment</div><div class="meta-value">https://v2--forge-app.netlify.app/v2</div></div>
+      </div>
+      
+      <div style="margin-top:16px; padding-top:16px; border-top:1px solid var(--border);">
+        <div style="display:flex; justify-content:space-between; gap:12px; align-items:flex-start;">
+          <div>
+            <p class="card-title" style="font-size:15px;">Should complete agency registration successfully</p>
+            <p style="font-size:12px; color:var(--muted); margin-top:4px;">
+              Automated end-to-end test
+              · signup · 8.4s
+            </p>
+          </div>
+          <span class="badge badge-pass">PASSED</span>
+        </div>
+        <p style="font-size:12px; color:var(--muted); margin-top:12px; text-transform:uppercase; letter-spacing:0.04em;">Steps verified</p>
+        <ol class="step-list"><li><span class="step-num">1.</span><span>Navigate to &quot;/v2/&quot;</span></li><li><span class="step-num">2.</span><span>Expect &quot;toBeVisible&quot; getByRole('heading', { name: /Execution-Ready Campaign/i })</span></li><li><span class="step-num">3.</span><span>Click getByRole('link', { name: 'Sign Up' })</span></li><li><span class="step-num">4.</span><span>Expect &quot;toBeVisible&quot; getByRole('heading', { name: 'How are you planning to use' })</span></li><li><span class="step-num">5.</span><span>Click getByRole('button', { name: 'Agency' })</span></li><li><span class="step-num">6.</span><span>Click getByRole('button', { name: 'Continue' })</span></li><li><span class="step-num">7.</span><span>Wait for navigation</span></li><li><span class="step-num">8.</span><span>Expect &quot;toBeVisible&quot; getByRole('heading', { name: 'Create your account' })</span></li><li><span class="step-num">9.</span><span>Fill &quot;Linda&quot; getByRole('textbox', { name: 'First Name' })</span></li><li><span class="step-num">10.</span><span>Fill &quot;Powell&quot; getByRole('textbox', { name: 'Last Name' })</span></li><li><span class="step-num">11.</span><span>Fill &quot;forge-test-1782297393272@chaublog.com&quot; getByRole('textbox', { name: 'Email' })</span></li><li><span class="step-num">12.</span><span>Fill &quot;1#LindaPowell&quot; getByRole('textbox', { name: 'Password' })</span></li><li><span class="step-num">13.</span><span>Click getByRole('button', { name: 'Create Account' })</span></li><li><span class="step-num">14.</span><span>Expect &quot;toBeVisible&quot; getByRole('heading', { name: 'Check your email' })</span></li></ol>
+        
+      </div>
+      <div style="margin-top:16px; padding-top:16px; border-top:1px solid var(--border);">
+        <div style="display:flex; justify-content:space-between; gap:12px; align-items:flex-start;">
+          <div>
+            <p class="card-title" style="font-size:15px;">Complete agency registration</p>
+            <p style="font-size:12px; color:var(--muted); margin-top:4px;">
+              Behaviour-driven (BDD) scenario
+              · Desktop Chrome · 10.6s
+            </p>
+          </div>
+          <span class="badge badge-pass">PASSED</span>
+        </div>
+        <p style="font-size:12px; color:var(--muted); margin-top:12px; text-transform:uppercase; letter-spacing:0.04em;">Steps verified</p>
+        <ol class="step-list"><li><span class="step-num">1.</span><span>When I register as an agency user</span></li><li><span class="step-num">2.</span><span>Then I should see the check your email confirmation</span></li></ol>
+        
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h3 class="card-title" style="font-size:18px;">Organization Management</h3>
+        <p style="color:var(--muted); font-size:13px; margin-top:6px;">Checks that an authenticated user can create a new company organization profile from the dashboard.</p>
+      </div>
+      <span class="badge badge-pass">PASSED</span>
+    </div>
+    <div class="card-pad">
+      <div style="margin-bottom:12px;"><span class="badge badge-scope-in">In scope · Automated</span></div>
+      <p style="font-size:13px;"><strong>Why this matters:</strong> Organizations structure how teams and projects are grouped; this is essential for B2B customers.</p>
+      <p style="font-size:13px; margin-top:8px; color:var(--muted);"><em>As an authenticated user, I want to create organizations so that I can manage company workspaces.</em></p>
+      <div class="meta-grid">
+        <div class="meta-item"><div class="meta-label">Scenarios tested</div><div class="meta-value">2</div></div>
+        <div class="meta-item"><div class="meta-label">Passed / Failed</div><div class="meta-value">2 / 0</div></div>
+        <div class="meta-item"><div class="meta-label">Device</div><div class="meta-value">Desktop Chrome (1920 × 1080)</div></div>
+        <div class="meta-item"><div class="meta-label">Environment</div><div class="meta-value">https://v2--forge-app.netlify.app/v2</div></div>
+      </div>
+      
+      <div style="margin-top:16px; padding-top:16px; border-top:1px solid var(--border);">
+        <div style="display:flex; justify-content:space-between; gap:12px; align-items:flex-start;">
+          <div>
+            <p class="card-title" style="font-size:15px;">Create a new organization company profile</p>
+            <p style="font-size:12px; color:var(--muted); margin-top:4px;">
+              Behaviour-driven (BDD) scenario
+              · Desktop Chrome · 6.7s
+            </p>
+          </div>
+          <span class="badge badge-pass">PASSED</span>
+        </div>
+        <p style="font-size:12px; color:var(--muted); margin-top:12px; text-transform:uppercase; letter-spacing:0.04em;">Steps verified</p>
+        <ol class="step-list"><li><span class="step-num">1.</span><span>Given I am on the Forge dashboard</span></li><li><span class="step-num">2.</span><span>When I create a new organization named &quot;New Company&quot;</span></li><li><span class="step-num">3.</span><span>Then the organization workflow should complete successfully</span></li></ol>
+        
+      </div>
+      <div style="margin-top:16px; padding-top:16px; border-top:1px solid var(--border);">
+        <div style="display:flex; justify-content:space-between; gap:12px; align-items:flex-start;">
+          <div>
+            <p class="card-title" style="font-size:15px;">Should allow a user to create a new organization company profiles</p>
+            <p style="font-size:12px; color:var(--muted); margin-top:4px;">
+              Automated end-to-end test
+              · chromium · 7.3s
+            </p>
+          </div>
+          <span class="badge badge-pass">PASSED</span>
+        </div>
+        <p style="font-size:12px; color:var(--muted); margin-top:12px; text-transform:uppercase; letter-spacing:0.04em;">Steps verified</p>
+        <ol class="step-list"><li><span class="step-num">1.</span><span>Wait for selector getByText(/redirecting you to your workspace/i)</span></li><li><span class="step-num">2.</span><span>Navigate to &quot;/v2/dashboard&quot;</span></li><li><span class="step-num">3.</span><span>Wait for timeout</span></li><li><span class="step-num">4.</span><span>Navigate to &quot;/v2/dashboard&quot;</span></li><li><span class="step-num">5.</span><span>Wait for selector getByText(/redirecting you to your workspace/i)</span></li><li><span class="step-num">6.</span><span>Click locator('[data-test=&quot;organization-switcher-button&quot;]')</span></li><li><span class="step-num">7.</span><span>Wait for selector getByRole('menuitem', { name: 'Add New Organization' })</span></li><li><span class="step-num">8.</span><span>Click getByRole('menuitem', { name: 'Add New Organization' })</span></li><li><span class="step-num">9.</span><span>Expect &quot;toBeVisible&quot; getByRole('textbox', { name: 'Company Name' })</span></li><li><span class="step-num">10.</span><span>Fill &quot;New Company&quot; getByRole('textbox', { name: 'Company Name' })</span></li><li><span class="step-num">11.</span><span>Click getByRole('button', { name: 'Get Started' })</span></li><li><span class="step-num">12.</span><span>Wait for load state &quot;load&quot;</span></li></ol>
+        
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h3 class="card-title" style="font-size:18px;">Team Collaboration</h3>
+        <p style="color:var(--muted); font-size:13px; margin-top:6px;">Ensures an authenticated user can invite a collaborator to their team from Team Management.</p>
+      </div>
+      <span class="badge badge-pass">PASSED</span>
+    </div>
+    <div class="card-pad">
+      <div style="margin-bottom:12px;"><span class="badge badge-scope-in">In scope · Automated</span></div>
+      <p style="font-size:13px;"><strong>Why this matters:</strong> Team invites drive collaboration; subscription limits should be surfaced clearly when applicable.</p>
+      <p style="font-size:13px; margin-top:8px; color:var(--muted);"><em>As an authenticated user, I want to invite team members so that I can collaborate on projects.</em></p>
+      <div class="meta-grid">
+        <div class="meta-item"><div class="meta-label">Scenarios tested</div><div class="meta-value">2</div></div>
+        <div class="meta-item"><div class="meta-label">Passed / Failed</div><div class="meta-value">2 / 0</div></div>
+        <div class="meta-item"><div class="meta-label">Device</div><div class="meta-value">Desktop Chrome (1920 × 1080)</div></div>
+        <div class="meta-item"><div class="meta-label">Environment</div><div class="meta-value">https://v2--forge-app.netlify.app/v2</div></div>
+      </div>
+      
+      <div style="margin-top:16px; padding-top:16px; border-top:1px solid var(--border);">
+        <div style="display:flex; justify-content:space-between; gap:12px; align-items:flex-start;">
+          <div>
+            <p class="card-title" style="font-size:15px;">Invite a team collaborator</p>
+            <p style="font-size:12px; color:var(--muted); margin-top:4px;">
+              Behaviour-driven (BDD) scenario
+              · Desktop Chrome · 7.1s
+            </p>
+          </div>
+          <span class="badge badge-pass">PASSED</span>
+        </div>
+        <p style="font-size:12px; color:var(--muted); margin-top:12px; text-transform:uppercase; letter-spacing:0.04em;">Steps verified</p>
+        <ol class="step-list"><li><span class="step-num">1.</span><span>Given I am on the Forge dashboard</span></li><li><span class="step-num">2.</span><span>When I invite &quot;feliciam@gmail.com&quot; to the team</span></li><li><span class="step-num">3.</span><span>Then the team invitation outcome should be valid</span></li></ol>
+        
+      </div>
+      <div style="margin-top:16px; padding-top:16px; border-top:1px solid var(--border);">
+        <div style="display:flex; justify-content:space-between; gap:12px; align-items:flex-start;">
+          <div>
+            <p class="card-title" style="font-size:15px;">Should invite a team collaborator or surface subscription requirement</p>
+            <p style="font-size:12px; color:var(--muted); margin-top:4px;">
+              Automated end-to-end test
+              · chromium · 10.0s
+            </p>
+          </div>
+          <span class="badge badge-pass">PASSED</span>
+        </div>
+        <p style="font-size:12px; color:var(--muted); margin-top:12px; text-transform:uppercase; letter-spacing:0.04em;">Steps verified</p>
+        <ol class="step-list"><li><span class="step-num">1.</span><span>Wait for selector getByText(/redirecting you to your workspace/i)</span></li><li><span class="step-num">2.</span><span>Navigate to &quot;/v2/dashboard&quot;</span></li><li><span class="step-num">3.</span><span>Wait for timeout</span></li><li><span class="step-num">4.</span><span>Wait for selector getByText(/redirecting you to your workspace/i)</span></li><li><span class="step-num">5.</span><span>Navigate to &quot;/v2/dashboard/team&quot;</span></li><li><span class="step-num">6.</span><span>Click getByRole('link', { name: 'Team' })</span></li><li><span class="step-num">7.</span><span>Wait for load state &quot;domcontentloaded&quot;</span></li><li><span class="step-num">8.</span><span>Expect &quot;toBeVisible&quot; getByRole('heading', { name: 'Team Management' })</span></li><li><span class="step-num">9.</span><span>Click getByRole('button', { name: 'Add team member' })</span></li><li><span class="step-num">10.</span><span>Expect &quot;toBeVisible&quot; getByRole('heading', { name: 'Invite someone to your team' })</span></li><li><span class="step-num">11.</span><span>Fill &quot;feliciam@gmail.com&quot; getByRole('textbox', { name: 'Email address' })</span></li><li><span class="step-num">12.</span><span>Wait for event &quot;response&quot;</span></li><li><span class="step-num">13.</span><span>Click getByRole('button', { name: 'Send invitation' })</span></li><li><span class="step-num">14.</span><span>Expect &quot;toBeTruthy&quot;</span></li><li><span class="step-num">15.</span><span>Expect &quot;toBeVisible&quot; getByText('Invitation sent', { exact: true })</span></li></ol>
+        
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h3 class="card-title" style="font-size:18px;">Project &amp; Campaign Creation</h3>
+        <p style="color:var(--muted); font-size:13px; margin-top:6px;">Validates the multi-step project flow: campaign details, milestones, and project creation.</p>
+      </div>
+      <span class="badge badge-pass">PASSED</span>
+    </div>
+    <div class="card-pad">
+      <div style="margin-bottom:12px;"><span class="badge badge-scope-in">In scope · Automated</span></div>
+      <p style="font-size:13px;"><strong>Why this matters:</strong> Project creation is the core product workflow — briefs and campaigns depend on this path working.</p>
+      <p style="font-size:13px; margin-top:8px; color:var(--muted);"><em>As an authenticated user, I want to create projects so that I can launch campaign briefs.</em></p>
+      <div class="meta-grid">
+        <div class="meta-item"><div class="meta-label">Scenarios tested</div><div class="meta-value">2</div></div>
+        <div class="meta-item"><div class="meta-label">Passed / Failed</div><div class="meta-value">2 / 0</div></div>
+        <div class="meta-item"><div class="meta-label">Device</div><div class="meta-value">Desktop Chrome (1920 × 1080)</div></div>
+        <div class="meta-item"><div class="meta-label">Environment</div><div class="meta-value">https://v2--forge-app.netlify.app/v2</div></div>
+      </div>
+      
+      <div style="margin-top:16px; padding-top:16px; border-top:1px solid var(--border);">
+        <div style="display:flex; justify-content:space-between; gap:12px; align-items:flex-start;">
+          <div>
+            <p class="card-title" style="font-size:15px;">Create a multi-step project</p>
+            <p style="font-size:12px; color:var(--muted); margin-top:4px;">
+              Behaviour-driven (BDD) scenario
+              · Desktop Chrome · 44.3s
+            </p>
+          </div>
+          <span class="badge badge-pass">PASSED</span>
+        </div>
+        <p style="font-size:12px; color:var(--muted); margin-top:12px; text-transform:uppercase; letter-spacing:0.04em;">Steps verified</p>
+        <ol class="step-list"><li><span class="step-num">1.</span><span>Given I am on the Forge dashboard</span></li><li><span class="step-num">2.</span><span>When I complete the project flow for &quot;New Vintage Campaign&quot;</span></li><li><span class="step-num">3.</span><span>Then the project workflow should complete successfully</span></li></ol>
+        
+      </div>
+      <div style="margin-top:16px; padding-top:16px; border-top:1px solid var(--border);">
+        <div style="display:flex; justify-content:space-between; gap:12px; align-items:flex-start;">
+          <div>
+            <p class="card-title" style="font-size:15px;">Should create a multi-step project deployment successfully</p>
+            <p style="font-size:12px; color:var(--muted); margin-top:4px;">
+              Automated end-to-end test
+              · chromium · 34.2s
+            </p>
+          </div>
+          <span class="badge badge-pass">PASSED</span>
+        </div>
+        <p style="font-size:12px; color:var(--muted); margin-top:12px; text-transform:uppercase; letter-spacing:0.04em;">Steps verified</p>
+        <ol class="step-list"><li><span class="step-num">1.</span><span>Wait for selector getByText(/redirecting you to your workspace/i)</span></li><li><span class="step-num">2.</span><span>Navigate to &quot;/v2/dashboard&quot;</span></li><li><span class="step-num">3.</span><span>Wait for timeout</span></li><li><span class="step-num">4.</span><span>Navigate to &quot;/v2/dashboard&quot;</span></li><li><span class="step-num">5.</span><span>Wait for selector getByText(/redirecting you to your workspace/i)</span></li><li><span class="step-num">6.</span><span>Click getByRole('button', { name: 'New Project' })</span></li><li><span class="step-num">7.</span><span>Fill &quot;New Vintage Campaign&quot; getByRole('textbox', { name: 'Campaign Name' })</span></li><li><span class="step-num">8.</span><span>Click getByRole('button', { name: 'Open date picker for Date of' })</span></li><li><span class="step-num">9.</span><span>Click getByRole('gridcell', { name: '25', exact: true })</span></li><li><span class="step-num">10.</span><span>Click getByRole('combobox', { name: 'Brief Category' })</span></li><li><span class="step-num">11.</span><span>Click getByRole('option', { name: 'Product Launch' })</span></li><li><span class="step-num">12.</span><span>Fill &quot;www.brief.com&quot; getByRole('textbox', { name: 'Website Link (optional)' })</span></li><li><span class="step-num">13.</span><span>Fill &quot;Launch a vintage brand&quot; getByRole('textbox', { name: 'Brief Overview (required)' })</span></li><li><span class="step-num">14.</span><span>Click getByRole('button', { name: 'Continue' })</span></li><li><span class="step-num">15.</span><span>Expect &quot;toBeVisible&quot; getByRole('heading', { name: 'Key Milestones' })</span></li><li><span class="step-num">16.</span><span>Click getByRole('button', { name: 'Open date picker for Kick-off' })</span></li><li><span class="step-num">17.</span><span>Click getByRole('gridcell', { name: '27', exact: true })</span></li><li><span class="step-num">18.</span><span>Click getByRole('button', { name: 'Open date picker for Launch' })</span></li><li><span class="step-num">19.</span><span>Click getByRole('button', { name: /next month/i })</span></li><li><span class="step-num">20.</span><span>Click getByRole('button', { name: /next month/i })</span></li><li><span class="step-num">21.</span><span>Click getByRole('button', { name: /next month/i })</span></li><li><span class="step-num">22.</span><span>Click getByRole('button', { name: /next month/i })</span></li><li><span class="step-num">23.</span><span>Click getByRole('gridcell', { name: '1', exact: true })</span></li><li><span class="step-num">24.</span><span>Wait for event &quot;response&quot;</span></li><li><span class="step-num">25.</span><span>Click getByRole('button', { name: 'Continue' })</span></li><li><span class="step-num">26.</span><span>Expect &quot;toBeTruthy&quot;</span></li><li><span class="step-num">27.</span><span>Wait for navigation</span></li></ol>
+        
+      </div>
+    </div>
+  </div>
+
+  <div class="section-title">Out of scope (manual) — not automated (6)</div>
+  
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h3 class="card-title" style="font-size:18px;">Knowledge Bank</h3>
+        <p style="color:var(--muted); font-size:13px; margin-top:6px;">Browsing, searching, and managing knowledge bank content for the organisation.</p>
+      </div>
+      <span class="badge badge-scope-out">Manual QA</span>
+    </div>
+    <div class="card-pad">
+      <div class="meta-grid">
+        <div class="meta-item"><div class="meta-label">Automation scope</div><div class="meta-value">Out of scope</div></div>
+        <div class="meta-item"><div class="meta-label">Testing method</div><div class="meta-value">Manual QA</div></div>
+        <div class="meta-item"><div class="meta-label">Included in pass rate</div><div class="meta-value">No</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h3 class="card-title" style="font-size:18px;">Brief Editing</h3>
+        <p style="color:var(--muted); font-size:13px; margin-top:6px;">Editing brief content and details after a brief has been created.</p>
+      </div>
+      <span class="badge badge-scope-out">Manual QA</span>
+    </div>
+    <div class="card-pad">
+      <div class="meta-grid">
+        <div class="meta-item"><div class="meta-label">Automation scope</div><div class="meta-value">Out of scope</div></div>
+        <div class="meta-item"><div class="meta-label">Testing method</div><div class="meta-value">Manual QA</div></div>
+        <div class="meta-item"><div class="meta-label">Included in pass rate</div><div class="meta-value">No</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h3 class="card-title" style="font-size:18px;">Campaign Updates</h3>
+        <p style="color:var(--muted); font-size:13px; margin-top:6px;">Updating campaign information and settings after initial campaign setup.</p>
+      </div>
+      <span class="badge badge-scope-out">Manual QA</span>
+    </div>
+    <div class="card-pad">
+      <div class="meta-grid">
+        <div class="meta-item"><div class="meta-label">Automation scope</div><div class="meta-value">Out of scope</div></div>
+        <div class="meta-item"><div class="meta-label">Testing method</div><div class="meta-value">Manual QA</div></div>
+        <div class="meta-item"><div class="meta-label">Included in pass rate</div><div class="meta-value">No</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h3 class="card-title" style="font-size:18px;">Team Collaboration on Brief</h3>
+        <p style="color:var(--muted); font-size:13px; margin-top:6px;">Collaborating with team members directly on a brief (comments, assignments, shared editing).</p>
+      </div>
+      <span class="badge badge-scope-out">Manual QA</span>
+    </div>
+    <div class="card-pad">
+      <div class="meta-grid">
+        <div class="meta-item"><div class="meta-label">Automation scope</div><div class="meta-value">Out of scope</div></div>
+        <div class="meta-item"><div class="meta-label">Testing method</div><div class="meta-value">Manual QA</div></div>
+        <div class="meta-item"><div class="meta-label">Included in pass rate</div><div class="meta-value">No</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h3 class="card-title" style="font-size:18px;">Team Member Updates &amp; Removal</h3>
+        <p style="color:var(--muted); font-size:13px; margin-top:6px;">Deleting team members and updating existing team member details.</p>
+      </div>
+      <span class="badge badge-scope-out">Manual QA</span>
+    </div>
+    <div class="card-pad">
+      <div class="meta-grid">
+        <div class="meta-item"><div class="meta-label">Automation scope</div><div class="meta-value">Out of scope</div></div>
+        <div class="meta-item"><div class="meta-label">Testing method</div><div class="meta-value">Manual QA</div></div>
+        <div class="meta-item"><div class="meta-label">Included in pass rate</div><div class="meta-value">No</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h3 class="card-title" style="font-size:18px;">Subscription Payments</h3>
+        <p style="color:var(--muted); font-size:13px; margin-top:6px;">Purchasing and managing paid subscriptions, including payment processing.</p>
+      </div>
+      <span class="badge badge-scope-out">Manual QA</span>
+    </div>
+    <div class="card-pad">
+      <div class="meta-grid">
+        <div class="meta-item"><div class="meta-label">Automation scope</div><div class="meta-value">Out of scope</div></div>
+        <div class="meta-item"><div class="meta-label">Testing method</div><div class="meta-value">Manual QA</div></div>
+        <div class="meta-item"><div class="meta-label">Included in pass rate</div><div class="meta-value">No</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

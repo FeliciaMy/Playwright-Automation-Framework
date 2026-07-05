@@ -1,0 +1,480 @@
+[
+  {
+    "description": "  As a Forge user\n  I want to sign in securely\n  So that I can access my workspace",
+    "elements": [
+      {
+        "description": "",
+        "id": "forge-authentication;successful-login-with-valid-credentials",
+        "keyword": "Scenario",
+        "line": 7,
+        "name": "Successful login with valid credentials",
+        "steps": [
+          {
+            "keyword": "Before",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 1223787458
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 8,
+            "name": "I am on the Forge sign-in page",
+            "match": {
+              "location": "src/feature/step_definitions/common.steps.ts:10"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 5118976499
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 9,
+            "name": "I sign in with valid credentials",
+            "match": {
+              "location": "src/feature/step_definitions/auth.steps.ts:6"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 7062269916
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 10,
+            "name": "I should see the Forge dashboard",
+            "match": {
+              "location": "src/feature/step_definitions/auth.steps.ts:11"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 4379674917
+            }
+          },
+          {
+            "keyword": "After",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 53457167
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@bdd",
+            "line": 1
+          },
+          {
+            "name": "@auth",
+            "line": 1
+          },
+          {
+            "name": "@no-auth",
+            "line": 1
+          }
+        ],
+        "type": "scenario"
+      }
+    ],
+    "id": "forge-authentication",
+    "line": 2,
+    "keyword": "Feature",
+    "name": "Forge authentication",
+    "tags": [
+      {
+        "name": "@bdd",
+        "line": 1
+      },
+      {
+        "name": "@auth",
+        "line": 1
+      },
+      {
+        "name": "@no-auth",
+        "line": 1
+      }
+    ],
+    "uri": "src/feature/authentication.feature"
+  },
+  {
+    "description": "  As an authenticated user\n  I want to create organizations\n  So that I can manage company workspaces",
+    "elements": [
+      {
+        "description": "",
+        "id": "organization-management;create-a-new-organization-company-profile",
+        "keyword": "Scenario",
+        "line": 7,
+        "name": "Create a new organization company profile",
+        "steps": [
+          {
+            "keyword": "Before",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 419200167
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 8,
+            "name": "I am on the Forge dashboard",
+            "match": {
+              "location": "src/feature/step_definitions/common.steps.ts:15"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 3072481334
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 9,
+            "name": "I create a new organization named \"New Company\"",
+            "match": {
+              "location": "src/feature/step_definitions/organization.steps.ts:5"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 3129281374
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 10,
+            "name": "the organization workflow should complete successfully",
+            "match": {
+              "location": "src/feature/step_definitions/organization.steps.ts:15"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 2875625
+            }
+          },
+          {
+            "keyword": "After",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 30299291
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@bdd",
+            "line": 1
+          },
+          {
+            "name": "@organization",
+            "line": 1
+          }
+        ],
+        "type": "scenario"
+      }
+    ],
+    "id": "organization-management",
+    "line": 2,
+    "keyword": "Feature",
+    "name": "Organization management",
+    "tags": [
+      {
+        "name": "@bdd",
+        "line": 1
+      },
+      {
+        "name": "@organization",
+        "line": 1
+      }
+    ],
+    "uri": "src/feature/organization.feature"
+  },
+  {
+    "description": "  As an authenticated user\n  I want to create projects\n  So that I can launch campaign briefs",
+    "elements": [
+      {
+        "description": "",
+        "id": "project-configuration;create-a-multi-step-project",
+        "keyword": "Scenario",
+        "line": 7,
+        "name": "Create a multi-step project",
+        "steps": [
+          {
+            "keyword": "Before",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 429471041
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 8,
+            "name": "I am on the Forge dashboard",
+            "match": {
+              "location": "src/feature/step_definitions/common.steps.ts:15"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 13905052832
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 9,
+            "name": "I complete the project flow for \"New Vintage Campaign\"",
+            "match": {
+              "location": "src/feature/step_definitions/project.steps.ts:6"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 29789888915
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 10,
+            "name": "the project workflow should complete successfully",
+            "match": {
+              "location": "src/feature/step_definitions/project.steps.ts:25"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 68216124
+            }
+          },
+          {
+            "keyword": "After",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 83743207
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@bdd",
+            "line": 1
+          },
+          {
+            "name": "@project",
+            "line": 1
+          }
+        ],
+        "type": "scenario"
+      }
+    ],
+    "id": "project-configuration",
+    "line": 2,
+    "keyword": "Feature",
+    "name": "Project configuration",
+    "tags": [
+      {
+        "name": "@bdd",
+        "line": 1
+      },
+      {
+        "name": "@project",
+        "line": 1
+      }
+    ],
+    "uri": "src/feature/project.feature"
+  },
+  {
+    "description": "  As a new agency user\n  I want to register on Forge\n  So that I can start creating briefs",
+    "elements": [
+      {
+        "description": "",
+        "id": "agency-registration;complete-agency-registration",
+        "keyword": "Scenario",
+        "line": 7,
+        "name": "Complete agency registration",
+        "steps": [
+          {
+            "keyword": "Before",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 396347083
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 8,
+            "name": "I register as an agency user",
+            "match": {
+              "location": "src/feature/step_definitions/registration.steps.ts:6"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 8832074332
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 9,
+            "name": "I should see the check your email confirmation",
+            "match": {
+              "location": "src/feature/step_definitions/registration.steps.ts:22"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 1312857290
+            }
+          },
+          {
+            "keyword": "After",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 26264624
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@bdd",
+            "line": 1
+          },
+          {
+            "name": "@registration",
+            "line": 1
+          },
+          {
+            "name": "@no-auth",
+            "line": 1
+          }
+        ],
+        "type": "scenario"
+      }
+    ],
+    "id": "agency-registration",
+    "line": 2,
+    "keyword": "Feature",
+    "name": "Agency registration",
+    "tags": [
+      {
+        "name": "@bdd",
+        "line": 1
+      },
+      {
+        "name": "@registration",
+        "line": 1
+      },
+      {
+        "name": "@no-auth",
+        "line": 1
+      }
+    ],
+    "uri": "src/feature/registration.feature"
+  },
+  {
+    "description": "  As an authenticated user\n  I want to invite team members\n  So that I can collaborate on projects",
+    "elements": [
+      {
+        "description": "",
+        "id": "team-management;invite-a-team-collaborator",
+        "keyword": "Scenario",
+        "line": 7,
+        "name": "Invite a team collaborator",
+        "steps": [
+          {
+            "keyword": "Before",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 304493750
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 8,
+            "name": "I am on the Forge dashboard",
+            "match": {
+              "location": "src/feature/step_definitions/common.steps.ts:15"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 3769237917
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 9,
+            "name": "I invite \"feliciam@gmail.com\" to the team",
+            "match": {
+              "location": "src/feature/step_definitions/team.steps.ts:6"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 2954754583
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 10,
+            "name": "the team invitation outcome should be valid",
+            "match": {
+              "location": "src/feature/step_definitions/team.steps.ts:16"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 44029832
+            }
+          },
+          {
+            "keyword": "After",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 30499832
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@bdd",
+            "line": 1
+          },
+          {
+            "name": "@team",
+            "line": 1
+          }
+        ],
+        "type": "scenario"
+      }
+    ],
+    "id": "team-management",
+    "line": 2,
+    "keyword": "Feature",
+    "name": "Team management",
+    "tags": [
+      {
+        "name": "@bdd",
+        "line": 1
+      },
+      {
+        "name": "@team",
+        "line": 1
+      }
+    ],
+    "uri": "src/feature/team.feature"
+  }
+]

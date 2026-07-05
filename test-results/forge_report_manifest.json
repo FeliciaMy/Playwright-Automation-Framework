@@ -1,0 +1,119 @@
+{
+  "generatedAt": "2026-06-24T11:21:05.543Z",
+  "releaseDecision": "GO",
+  "releasePlainEnglish": "The application is ready for release. All tested features passed.",
+  "passThreshold": 70,
+  "overall": {
+    "total": 10,
+    "passed": 10,
+    "failed": 0,
+    "skipped": 0,
+    "passRate": 100
+  },
+  "e2e": {
+    "total": 5,
+    "passed": 5,
+    "failed": 0,
+    "skipped": 0,
+    "passRate": 100
+  },
+  "bdd": {
+    "total": 5,
+    "passed": 5,
+    "failed": 0,
+    "skipped": 0,
+    "passRate": 100
+  },
+  "testEnvironment": {
+    "appName": "Forge v2",
+    "baseUrl": "https://v2--forge-app.netlify.app/v2",
+    "browser": "Desktop Chrome",
+    "viewport": "1920 × 1080",
+    "authProvider": "Clerk"
+  },
+  "automationScope": {
+    "inScope": [
+      {
+        "id": "authentication",
+        "name": "User Sign-In",
+        "testingMethod": "automated"
+      },
+      {
+        "id": "registration",
+        "name": "Agency Registration",
+        "testingMethod": "automated"
+      },
+      {
+        "id": "organization",
+        "name": "Organization Management",
+        "testingMethod": "automated"
+      },
+      {
+        "id": "team",
+        "name": "Team Collaboration",
+        "testingMethod": "automated"
+      },
+      {
+        "id": "project",
+        "name": "Project & Campaign Creation",
+        "testingMethod": "automated"
+      }
+    ],
+    "outOfScope": [
+      {
+        "id": "knowledge-bank",
+        "name": "Knowledge Bank",
+        "testingMethod": "manual",
+        "description": "Browsing, searching, and managing knowledge bank content for the organisation."
+      },
+      {
+        "id": "brief-editing",
+        "name": "Brief Editing",
+        "testingMethod": "manual",
+        "description": "Editing brief content and details after a brief has been created."
+      },
+      {
+        "id": "campaign-updates",
+        "name": "Campaign Updates",
+        "testingMethod": "manual",
+        "description": "Updating campaign information and settings after initial campaign setup."
+      },
+      {
+        "id": "brief-team-collaboration",
+        "name": "Team Collaboration on Brief",
+        "testingMethod": "manual",
+        "description": "Collaborating with team members directly on a brief (comments, assignments, shared editing)."
+      },
+      {
+        "id": "team-member-management",
+        "name": "Team Member Updates & Removal",
+        "testingMethod": "manual",
+        "description": "Deleting team members and updating existing team member details."
+      },
+      {
+        "id": "subscription-payments",
+        "name": "Subscription Payments",
+        "testingMethod": "manual",
+        "description": "Purchasing and managing paid subscriptions, including payment processing."
+      }
+    ],
+    "definitions": {
+      "inScopeLabel": "In scope (automated)",
+      "outOfScopeLabel": "Out of scope (manual)",
+      "outOfScopeDefinition": "Out-of-scope features are tested manually by QA. They are not part of the automated Playwright or Cucumber test suite and are excluded from the automated pass rate in this report.",
+      "inScopeDefinition": "In-scope features are covered by automated end-to-end (Playwright) and behaviour-driven (Cucumber) tests. Results for these features are included in the pass rate below."
+    }
+  },
+  "artifacts": {
+    "stakeholderReport": "test-results/forge_stakeholder_report.html",
+    "stakeholderPdf": "test-results/forge_stakeholder_report.pdf",
+    "technicalReport": "test-results/forge_qa_technical_report.html",
+    "technicalPdf": "test-results/forge_qa_technical_report.pdf",
+    "reportsBundle": "test-results/forge-reports-bundle.zip",
+    "allureReport": "allure-report/index.html",
+    "allureZip": "test-results/forge-allure-report.zip",
+    "playwrightJson": "test-results/results-summary.json",
+    "cucumberJson": "test-results/cucumber-results.json",
+    "manifest": "test-results/forge_report_manifest.json"
+  }
+}
